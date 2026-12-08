@@ -389,6 +389,43 @@
     }
   }
 
+  /* Página /links: brilho que atravessa o banner principal e halo pulsando atrás da logo */
+  @keyframes lk-shine {
+    0%,
+    55% {
+      translate: -130% 0;
+    }
+    100% {
+      translate: 130% 0;
+    }
+  }
+  @keyframes lk-halo {
+    0%,
+    100% {
+      opacity: 0.55;
+      scale: 1;
+    }
+    50% {
+      opacity: 0.9;
+      scale: 1.12;
+    }
+  }
+  .lk-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .lk-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 35%, oklch(1 0 0 / 0.28) 50%, transparent 65%);
+    animation: lk-shine 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .lk-halo {
+    animation: lk-halo 5s ease-in-out infinite;
+  }
+
   .no-bar {
     scrollbar-width: none;
   }
