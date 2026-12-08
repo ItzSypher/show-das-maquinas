@@ -63,3 +63,31 @@ export const CartIcon = (p: IconProps) => (
     <circle cx="17.5" cy="20" r="1.2" />
   </svg>
 );
+
+export const InstagramIcon = (p: IconProps) => (
+  <svg {...line} strokeWidth="1.8" {...p}>
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" />
+  </svg>
+);
+
+export const FacebookIcon = (p: IconProps) => (
+  <svg {...line} strokeWidth="1.8" {...p}>
+    <path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V8.5a.5.5 0 0 1 .5-.5Z" />
+  </svg>
+);
+
+export const MailIcon = (p: IconProps) => (
+  <svg {...line} strokeWidth="1.8" {...p}>
+    <rect x="3" y="5" width="18" height="14" rx="3" />
+    <path d="m4 7.5 8 6 8-6" />
+  </svg>
+);
+
+export const PinIcon = (p: IconProps) => (
+  <svg {...line} strokeWidth="1.8" {...p}>
+    <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </svg>
+);

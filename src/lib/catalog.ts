@@ -2,10 +2,12 @@
 
 export const SITE = {
   name: "Show de Máquinas",
-  whatsappNumber: "5521964498895",
-  phone: "(21) 96449-8895",
+  whatsappNumber: "5521990559885",
+  phone: "(21) 99055-9885",
+  email: "showdasmaquinas@hotmail.com",
   instagramHandle: "@showdemaquinas",
   instagramUrl: "https://www.instagram.com/showdemaquinas/",
+  facebookUrl: "https://www.facebook.com/showdemaquinas1",
   hours: "segunda a sexta, das 9h às 18h",
   address: "R. Manoel Teixeira, 147, Comendador Soares, Nova Iguaçu - RJ",
 } as const;
