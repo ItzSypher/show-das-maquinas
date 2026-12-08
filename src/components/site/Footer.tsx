@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 import { CATEGORIES, SITE, waLink } from "@/lib/catalog";
 
 import { WhatsAppIcon } from "./Icons";
@@ -32,9 +34,9 @@ export function Footer() {
                 <ul className="grid list-none gap-2 p-0 text-[15px] text-white/80">
                   {col.items.map((c) => (
                     <li key={c.slug}>
-                      <a href="#categorias" className="hover:text-white">
+                      <Link to="/colecoes/$handle" params={{ handle: c.slug }} className="hover:text-white">
                         {c.title}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

@@ -1,5 +1,4 @@
-// Dados da loja. Os produtos têm o formato de um produto da Shopify (handle, title, image, price)
-// para trocar pela Storefront API sem mexer nos componentes.
+// Dados da loja. Os produtos vêm do catálogo online (src/lib/shopify.ts).
 
 export const SITE = {
   name: "Show de Máquinas",
@@ -32,47 +31,6 @@ export const CATEGORIES: Category[] = [
   { slug: "fornos", title: "Fornos" },
   { slug: "conservar", title: "Conservar e Expor" },
   { slug: "preparo", title: "Preparo" },
-];
-
-export interface Product {
-  id: string;
-  handle: string;
-  title: string;
-  image: { url: string; alt: string };
-  /** Preço no Pix, em reais. */
-  price: number;
-}
-
-// Exemplos para mostrar o layout. Vêm da Shopify quando a Storefront API for ligada.
-export const PRODUCTS: Product[] = [
-  {
-    id: "p1",
-    handle: "fogao-industrial-6-bocas-forno",
-    title: "Fogão industrial 6 bocas com forno",
-    image: { url: "/img/prod-fogao.jpg", alt: "Fogão industrial 6 bocas com forno" },
-    price: 3998.07,
-  },
-  {
-    id: "p2",
-    handle: "chapa-a-gas-60-profissional",
-    title: "Chapa a gás 60 cm profissional",
-    image: { url: "/img/prod-chapa.jpg", alt: "Chapa a gás profissional" },
-    price: 1626.57,
-  },
-  {
-    id: "p3",
-    handle: "balcao-expositor-refrigerado-120",
-    title: "Balcão expositor refrigerado 1,20 m",
-    image: { url: "/img/prod-balcao.jpg", alt: "Balcão expositor refrigerado" },
-    price: 3905.07,
-  },
-  {
-    id: "p4",
-    handle: "liquidificador-industrial-35l",
-    title: "Liquidificador industrial 3,5 litros",
-    image: { url: "/img/prod-liquidificador.jpg", alt: "Liquidificador industrial em aço inox" },
-    price: 528.24,
-  },
 ];
 
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });

@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ColecoesHandleRouteImport } from './routes/colecoes/$handle'
+import { Route as ProdutosHandleRouteImport } from './routes/produtos/$handle'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ColecoesHandleRoute = ColecoesHandleRouteImport.update({
+  id: '/colecoes/$handle',
+  path: '/colecoes/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutosHandleRoute = ProdutosHandleRouteImport.update({
+  id: '/produtos/$handle',
+  path: '/produtos/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/colecoes/$handle': typeof ColecoesHandleRoute
+  '/produtos/$handle': typeof ProdutosHandleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/colecoes/$handle': typeof ColecoesHandleRoute
+  '/produtos/$handle': typeof ProdutosHandleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/colecoes/$handle': typeof ColecoesHandleRoute
+  '/produtos/$handle': typeof ProdutosHandleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/colecoes/$handle' | '/produtos/$handle'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/colecoes/$handle' | '/produtos/$handle'
+  id: '__root__' | '/' | '/colecoes/$handle' | '/produtos/$handle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ColecoesHandleRoute: typeof ColecoesHandleRoute
+  ProdutosHandleRoute: typeof ProdutosHandleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/colecoes/$handle': {
+      id: '/colecoes/$handle'
+      path: '/colecoes/$handle'
+      fullPath: '/colecoes/$handle'
+      preLoaderRoute: typeof ColecoesHandleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produtos/$handle': {
+      id: '/produtos/$handle'
+      path: '/produtos/$handle'
+      fullPath: '/produtos/$handle'
+      preLoaderRoute: typeof ProdutosHandleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ColecoesHandleRoute: ColecoesHandleRoute,
+  ProdutosHandleRoute: ProdutosHandleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

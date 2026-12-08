@@ -1,8 +1,8 @@
-import { CATEGORIES, waLink } from "@/lib/catalog";
+import { Link } from "@tanstack/react-router";
+
+import { CATEGORIES } from "@/lib/catalog";
 
 import { ArrowIcon } from "./Icons";
-
-const askAbout = (title: string) => waLink(`Olá! Quero ver opções de ${title}.`);
 
 export function Categories() {
   const withPhoto = CATEGORIES.filter((c) => c.image);
@@ -16,11 +16,10 @@ export function Categories() {
         </h2>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {withPhoto.map((c) => (
-            <a
+            <Link
               key={c.slug}
-              href={askAbout(c.title)}
-              target="_blank"
-              rel="noopener noreferrer"
+              to="/colecoes/$handle"
+              params={{ handle: c.slug }}
               className="shot reveal group block aspect-[4/5] text-white"
             >
               <img
@@ -38,21 +37,20 @@ export function Categories() {
                   <ArrowIcon className="size-[19px]" />
                 </span>
               </span>
-            </a>
+            </Link>
           ))}
         </div>
         <div className="reveal mt-6 flex flex-wrap items-center gap-2.5">
           <span className="mr-1 text-[15px] font-medium text-muted-foreground">Também temos</span>
           {others.map((c) => (
-            <a
+            <Link
               key={c.slug}
-              href={askAbout(c.title)}
-              target="_blank"
-              rel="noopener noreferrer"
+              to="/colecoes/$handle"
+              params={{ handle: c.slug }}
               className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-4 text-[15px] font-medium shadow-[var(--shadow-card)] transition-colors hover:border-red hover:text-red"
             >
               {c.title}
-            </a>
+            </Link>
           ))}
         </div>
       </div>

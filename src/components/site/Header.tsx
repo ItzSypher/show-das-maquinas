@@ -1,13 +1,23 @@
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+
 import { CATEGORIES, waLink } from "@/lib/catalog";
 
+import { CartButton, CartDrawer } from "./CartDrawer";
 import { SearchIcon, WhatsAppIcon } from "./Icons";
 
 interface HeaderProps {
-  query: string;
-  onQuery: (value: string) => void;
+  /** Na home a busca filtra a lista ao digitar; nas outras páginas leva para a home. */
+  query?: string;
+  onQuery?: (value: string) => void;
 }
 
-export function Header({ query, onQuery }: HeaderProps) {
+export function Header({ query: external, onQuery }: HeaderProps) {
+  const [local, setLocal] = useState("");
+  const navigate = useNavigate();
+  const query = external ?? local;
+  const setQuery = onQuery ?? setLocal;
+
   return (
     <>
       <a
@@ -21,7 +31,7 @@ export function Header({ query, onQuery }: HeaderProps) {
       </div>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-navy text-white">
         <div className="wrap flex min-h-[68px] items-center gap-3 sm:min-h-[84px] sm:gap-5">
-          <a href="#" className="flex-none" aria-label="Show de Máquinas, página inicial">
+          <Link to="/" className="flex-none" aria-label="Show de Máquinas, página inicial">
             <img
               src="/img/logo.png"
               alt="Show de Máquinas"
@@ -29,13 +39,18 @@ export function Header({ query, onQuery }: HeaderProps) {
               height={72}
               className="size-[52px] sm:size-[72px]"
             />
-          </a>
+          </Link>
           <form
             role="search"
             className="flex min-h-[46px] min-w-0 flex-1 items-center rounded-[14px] border border-white/20 bg-white pl-4 pr-1.5 shadow-[inset_0_1px_0_oklch(1_0_0/0.6)] sm:min-h-[52px] sm:max-w-[620px] sm:pl-5 lg:flex-none lg:basis-[620px]"
             onSubmit={(e) => {
               e.preventDefault();
-              document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth" });
+              if (onQuery) {
+                document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth" });
+              } else {
+                const q = query.trim();
+                void navigate({ to: "/", search: q ? { q } : {}, hash: "produtos" });
+              }
             }}
           >
             <label htmlFor="busca" className="sr-only">
@@ -45,7 +60,7 @@ export function Header({ query, onQuery }: HeaderProps) {
               id="busca"
               type="search"
               value={query}
-              onChange={(e) => onQuery(e.target.value)}
+              onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar produtos"
               className="min-w-0 flex-1 bg-transparent text-base font-medium text-navy outline-none placeholder:text-muted-foreground"
             />
@@ -66,17 +81,20 @@ export function Header({ query, onQuery }: HeaderProps) {
             <WhatsAppIcon />
             WhatsApp
           </a>
+          <CartButton />
+          <CartDrawer />
         </div>
         <nav aria-label="Categorias" className="pb-3.5">
           <ul className="wrap no-bar flex list-none gap-2 overflow-x-auto p-0">
             {CATEGORIES.map((c) => (
               <li key={c.slug} className="flex-none">
-                <a
-                  href="#categorias"
+                <Link
+                  to="/colecoes/$handle"
+                  params={{ handle: c.slug }}
                   className="inline-flex min-h-10 items-center whitespace-nowrap rounded-xl border border-white/10 bg-navy-2 px-4 text-[15px] font-medium shadow-[inset_0_1px_0_oklch(1_0_0/0.12)] transition-colors hover:bg-red"
                 >
                   {c.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

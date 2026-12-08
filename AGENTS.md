@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Store data
+- Catalog and cart go through the Storefront API in src/lib/shopify.ts (public token, safe in code); cart state in src/stores/cart.ts (zustand, persisted, rehydrated in __root). Why: one place for all store calls.
+- Category pages /colecoes/$handle use CATEGORIES slugs: a store collection with that handle wins, else products tagged `cat-<slug>` ("mais-vendidos" tag for bestsellers). Why: collections cannot be created from the agent tools.
